@@ -143,11 +143,12 @@ export const visitSteps = [
   { title: "Смета до лечения", text: "Вы получаете план и точную стоимость. Решение принимаете спокойно, без давления." },
 ];
 
+// Фото врачей лежат в public/doctors/ (формат 4:5)
 export const doctors = [
-  { name: "Динара Сейтказы", role: "Терапевт, эндодонтист", exp: "11 лет опыта", tone: "from-teal-200 to-cyan-100" },
-  { name: "Арман Жумабеков", role: "Хирург-имплантолог", exp: "14 лет опыта", tone: "from-sky-200 to-teal-100" },
-  { name: "Ольга Ким", role: "Ортодонт", exp: "9 лет опыта", tone: "from-cyan-200 to-emerald-100" },
-  { name: "Мадина Абилова", role: "Детский стоматолог", exp: "7 лет опыта", tone: "from-emerald-200 to-sky-100" },
+  { name: "Динара Сейтказы", photo: "/doctors/dinara.webp", role: "Терапевт, эндодонтист", exp: "11 лет опыта", tone: "from-teal-200 to-cyan-100" },
+  { name: "Арман Жумабеков", photo: "/doctors/arman.webp", role: "Хирург-имплантолог", exp: "14 лет опыта", tone: "from-sky-200 to-teal-100" },
+  { name: "Ольга Ким", photo: "/doctors/olga.webp", role: "Ортодонт", exp: "9 лет опыта", tone: "from-cyan-200 to-emerald-100" },
+  { name: "Мадина Абилова", photo: "/doctors/madina.webp", role: "Детский стоматолог", exp: "7 лет опыта", tone: "from-emerald-200 to-sky-100" },
 ];
 
 export const reviews = [

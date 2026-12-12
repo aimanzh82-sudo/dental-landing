@@ -26,6 +26,8 @@ function WaButton({ children = "Написать в WhatsApp", className = "", t
   );
 }
 
+const basePath = process.env.BASE_PATH || "";
+
 function DemoNote() {
   if (!showDemoNote) return null;
   return (
@@ -295,11 +297,15 @@ export default function Home() {
               {doctors.map((d, i) => (
                 <article key={d.name} className="reveal overflow-hidden rounded-3xl border border-line bg-white" style={{ "--d": `${i * 90}ms` }}>
                   <div className={`relative aspect-[4/5] bg-gradient-to-br ${d.tone}`}>
+                    {d.photo ? (
+                      <img src={`${basePath}${d.photo}`} alt={`${d.name}, ${d.role}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />
+                    ) : (
                     <svg viewBox="0 0 100 125" className="absolute inset-x-0 bottom-0 h-[88%] w-full text-white/80" aria-hidden="true">
                       <circle cx="50" cy="42" r="20" fill="currentColor" />
                       <path d="M12 125c0-26 17-44 38-44s38 18 38 44z" fill="currentColor" />
                       <path d="M40 84l10 14 10-14" fill="none" stroke="#0b9fa6" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" opacity=".5" />
                     </svg>
+                    )}
                   </div>
                   <div className="p-4 sm:p-5">
                     <h3 className="font-display font-bold leading-snug sm:text-lg">{d.name}</h3>
