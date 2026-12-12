@@ -2,9 +2,9 @@ import "./globals.css";
 import { clinic } from "./site.config";
 
 export const metadata = {
-  title: `${clinic.name} — стоматология в Бишкеке`,
+  title: `${clinic.name} — стоматология в ${clinic.cityIn}`,
   description:
-    "Лечение, чистка, отбеливание и имплантация зубов без боли. Честные цены, запись через WhatsApp.",
+    `Стоматология в ${clinic.cityIn}: лечение, чистка, отбеливание и имплантация зубов без боли. Честные цены, запись через WhatsApp.`,
 };
 
 export const viewport = {

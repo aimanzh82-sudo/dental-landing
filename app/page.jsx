@@ -131,9 +131,9 @@ export default function Home() {
             <div className="reveal text-center md:text-left">
               <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-1.5 text-sm text-muted">
                 <span className="h-2 w-2 rounded-full bg-accent" />
-                Стоматология в {clinic.city === "Бишкек" ? "Бишкеке" : clinic.city}
+                Стоматология в {clinic.cityIn}
               </p>
-              <h1 className="font-display text-[2.5rem] font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+              <h1 className="font-display text-[2rem] font-extrabold leading-[1.1] tracking-tight sm:text-[2.5rem] lg:text-5xl">
                 Здоровая улыбка без страха и боли
               </h1>
               <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted md:mx-0 md:text-xl">
