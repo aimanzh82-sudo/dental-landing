@@ -1,4 +1,7 @@
-import { clinic, waLink, services, advantages, faq, promos } from "./site.config";
+import {
+  clinic, waLink, services, advantages, faq, promos,
+  stats, guarantees, visitSteps, doctors, reviews, showDemoNote,
+} from "./site.config";
 import BookingForm from "./BookingForm";
 
 function WhatsAppIcon({ className = "h-5 w-5" }) {
@@ -20,6 +23,15 @@ function WaButton({ children = "Написать в WhatsApp", className = "", t
       <WhatsAppIcon />
       {children}
     </a>
+  );
+}
+
+function DemoNote() {
+  if (!showDemoNote) return null;
+  return (
+    <p className="mx-auto mt-6 w-fit rounded-full border border-dashed border-accent/40 px-4 py-1.5 text-center text-xs text-muted">
+      Пример наполнения — замените на реальные данные
+    </p>
   );
 }
 
@@ -85,8 +97,8 @@ const icons = [
 export default function Home() {
   const nav = [
     ["#services", "Услуги"],
-    ["#promo", "Акции"],
-    ["#why", "Почему мы"],
+    ["#doctors", "Врачи"],
+    ["#reviews", "Отзывы"],
     ["#faq", "Вопросы"],
     ["#contacts", "Контакты"],
   ];
@@ -176,6 +188,21 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Цифры */}
+        <section className="pt-14 md:pt-20">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <div className="reveal grid grid-cols-2 gap-y-8 rounded-3xl bg-mist px-6 py-8 md:grid-cols-4 md:py-10">
+              {stats.map((st) => (
+                <div key={st.label} className="text-center">
+                  <p className="font-display text-3xl font-extrabold text-accent md:text-4xl">{st.value}</p>
+                  <p className="mt-1 text-sm text-muted">{st.label}</p>
+                </div>
+              ))}
+            </div>
+            <DemoNote />
+          </div>
+        </section>
+
         {/* 2. Услуги */}
         <section id="services" className="py-20 md:py-28">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -210,6 +237,22 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Первый визит */}
+        <section className="pb-20 md:pb-28">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <SectionTitle kicker="Первый визит" title="Как всё проходит" />
+            <ol className="grid gap-5 md:grid-cols-3">
+              {visitSteps.map((st, i) => (
+                <li key={st.title} className="reveal relative rounded-3xl border border-line p-7" style={{ "--d": `${i * 90}ms` }}>
+                  <span className="grid h-10 w-10 place-items-center rounded-full bg-accent font-display font-bold text-white">{i + 1}</span>
+                  <h3 className="mt-5 font-display text-lg font-bold">{st.title}</h3>
+                  <p className="mt-2 leading-relaxed text-muted">{st.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
         {/* 3. Почему мы */}
         <section id="why" className="bg-mist py-20 md:py-28">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -227,6 +270,75 @@ export default function Home() {
                 </div>
               ))}
             </div>
+            <div className="reveal mt-6 flex flex-col items-center gap-5 rounded-3xl bg-white p-7 md:flex-row md:justify-between">
+              <div className="text-center md:text-left">
+                <h3 className="font-display text-lg font-bold">Гарантия, прописанная в договоре</h3>
+                <p className="mt-1 text-muted">При условии профилактических осмотров раз в полгода.</p>
+              </div>
+              <div className="flex flex-wrap justify-center gap-3">
+                {guarantees.map((g) => (
+                  <div key={g.what} className="rounded-2xl bg-mint px-5 py-3 text-center">
+                    <p className="font-display text-xl font-extrabold text-accent">{g.term}</p>
+                    <p className="text-sm text-muted">{g.what}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Врачи */}
+        <section id="doctors" className="py-20 md:py-28">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <SectionTitle kicker="Наши врачи" title="Команда, которой доверяют улыбку" />
+            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+              {doctors.map((d, i) => (
+                <article key={d.name} className="reveal overflow-hidden rounded-3xl border border-line bg-white" style={{ "--d": `${i * 90}ms` }}>
+                  <div className={`relative aspect-[4/5] bg-gradient-to-br ${d.tone}`}>
+                    <svg viewBox="0 0 100 125" className="absolute inset-x-0 bottom-0 h-[88%] w-full text-white/80" aria-hidden="true">
+                      <circle cx="50" cy="42" r="20" fill="currentColor" />
+                      <path d="M12 125c0-26 17-44 38-44s38 18 38 44z" fill="currentColor" />
+                      <path d="M40 84l10 14 10-14" fill="none" stroke="#0b9fa6" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" opacity=".5" />
+                    </svg>
+                  </div>
+                  <div className="p-4 sm:p-5">
+                    <h3 className="font-display font-bold leading-snug sm:text-lg">{d.name}</h3>
+                    <p className="mt-1 text-sm text-muted">{d.role}</p>
+                    <p className="mt-3 inline-block rounded-full bg-mint px-3 py-1 text-xs font-semibold text-accent-dark">{d.exp}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <DemoNote />
+          </div>
+        </section>
+
+        {/* Отзывы */}
+        <section id="reviews" className="bg-mist py-20 md:py-28">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <SectionTitle kicker="Отзывы" title="Что говорят пациенты" />
+            <div className="grid gap-5 md:grid-cols-3 lg:gap-6">
+              {reviews.map((r, i) => (
+                <figure key={r.name} className="reveal flex flex-col rounded-3xl bg-white p-7" style={{ "--d": `${i * 90}ms` }}>
+                  <div className="flex gap-1 text-accent" aria-label="5 из 5">
+                    {[0, 1, 2, 3, 4].map((k) => (
+                      <svg key={k} viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
+                        <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" />
+                      </svg>
+                    ))}
+                  </div>
+                  <blockquote className="mt-4 flex-1 leading-relaxed">«{r.text}»</blockquote>
+                  <figcaption className="mt-6 flex items-center gap-3 border-t border-line pt-5">
+                    <span className="grid h-10 w-10 place-items-center rounded-full bg-mint font-display font-bold text-accent">{r.name[0]}</span>
+                    <span>
+                      <span className="block font-semibold">{r.name}</span>
+                      <span className="block text-sm text-muted">{r.service}</span>
+                    </span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+            <DemoNote />
           </div>
         </section>
 
@@ -324,16 +436,27 @@ export default function Home() {
         </p>
       </footer>
 
-      {/* Плавающая кнопка WhatsApp на телефоне */}
-      <a
-        href={waLink()}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Написать в WhatsApp"
-        className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-accent text-white shadow-xl shadow-accent/30 transition hover:bg-accent-dark md:hidden"
-      >
-        <WhatsAppIcon className="h-7 w-7" />
-      </a>
+      {/* Нижняя панель на телефоне */}
+      <div className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 gap-2 border-t border-line bg-white/95 p-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
+        <a
+          href={`tel:${clinic.phoneTel}`}
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-line font-semibold text-ink"
+        >
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" />
+          </svg>
+          Позвонить
+        </a>
+        <a
+          href={waLink()}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent font-semibold text-white"
+        >
+          <WhatsAppIcon />
+          WhatsApp
+        </a>
+      </div>
     </>
   );
 }
