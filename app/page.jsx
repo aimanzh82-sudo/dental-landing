@@ -1,4 +1,5 @@
-import { clinic, waLink, services, advantages, faq } from "./site.config";
+import { clinic, waLink, services, advantages, faq, promos } from "./site.config";
+import BookingForm from "./BookingForm";
 
 function WhatsAppIcon({ className = "h-5 w-5" }) {
   return (
@@ -84,6 +85,7 @@ const icons = [
 export default function Home() {
   const nav = [
     ["#services", "Услуги"],
+    ["#promo", "Акции"],
     ["#why", "Почему мы"],
     ["#faq", "Вопросы"],
     ["#contacts", "Контакты"],
@@ -150,6 +152,30 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Акции */}
+        <section id="promo" className="relative z-10 -mt-8 pb-4 md:-mt-12">
+          <div className="mx-auto grid max-w-6xl gap-4 px-5 sm:px-8 md:grid-cols-3">
+            {promos.map((p, i) => (
+              <a
+                key={p.title}
+                href={waLink(`Здравствуйте! Хочу воспользоваться акцией «${p.title}».`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="reveal group flex items-center gap-5 rounded-3xl border border-line bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-accent/40 hover:shadow-xl hover:shadow-accent/5"
+                style={{ "--d": `${i * 90}ms` }}
+              >
+                <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-accent font-display text-lg font-extrabold text-white">
+                  {p.badge}
+                </span>
+                <span>
+                  <span className="block font-display font-bold group-hover:text-accent">{p.title}</span>
+                  <span className="mt-1 block text-sm leading-snug text-muted">{p.text}</span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+
         {/* 2. Услуги */}
         <section id="services" className="py-20 md:py-28">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -167,7 +193,17 @@ export default function Home() {
                 >
                   <h3 className="font-display text-xl font-bold">{s.title}</h3>
                   <p className="mt-3 flex-1 leading-relaxed text-muted">{s.text}</p>
-                  <p className="mt-6 border-t border-line pt-5 font-display text-2xl font-extrabold text-accent">{s.price}</p>
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
+                    <p className="font-display text-2xl font-extrabold text-accent">{s.price}</p>
+                    <a
+                      href={waLink(`Здравствуйте! Хочу записаться: ${s.title}.`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center rounded-full bg-mint px-4 text-sm font-semibold text-accent-dark transition hover:bg-accent hover:text-white"
+                    >
+                      Записаться
+                    </a>
+                  </div>
                 </article>
               ))}
             </div>
@@ -222,7 +258,7 @@ export default function Home() {
             <div className="reveal overflow-hidden rounded-[2rem] bg-mint px-6 py-12 sm:px-12 md:py-16">
               <div className="grid gap-12 md:grid-cols-2 md:items-center">
                 <div className="text-center md:text-left">
-                  <p className="mb-3 font-medium text-accent">Контакты</p>
+                  <p className="mb-3 font-medium text-accent">Запись и контакты</p>
                   <h2 className="font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
                     Запишитесь на приём — ответим за 15 минут
                   </h2>
@@ -230,12 +266,24 @@ export default function Home() {
                     Напишите в WhatsApp, и администратор подберёт удобное время.
                   </p>
                   <WaButton className="mt-8 w-full sm:w-auto">{clinic.phoneDisplay}</WaButton>
+                  <div className="mt-8 rounded-3xl bg-white p-6 text-left sm:p-7">
+                    <p className="mb-4 font-display text-lg font-bold">Или оставьте заявку</p>
+                    <BookingForm />
+                  </div>
                 </div>
-                <div className="space-y-4">
+                <div className="space-y-4 md:self-start">
                   <div className="rounded-3xl bg-white p-6 sm:p-7">
                     <p className="text-sm text-muted">Адрес</p>
                     <p className="mt-1 font-display text-lg font-bold">{clinic.address}</p>
                     <p className="mt-1 text-muted">{clinic.addressNote}</p>
+                    <a
+                      href={clinic.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-sm font-semibold text-accent-dark transition hover:border-accent"
+                    >
+                      Открыть на карте 2GIS →
+                    </a>
                   </div>
                   <div className="rounded-3xl bg-white p-6 sm:p-7">
                     <p className="text-sm text-muted">Часы работы</p>
@@ -271,10 +319,21 @@ export default function Home() {
           </nav>
           <p className="text-sm text-muted">© {new Date().getFullYear()} {clinic.name}</p>
         </div>
-        <p className="pb-8 text-center text-xs text-muted/80 px-5">
+        <p className="px-5 pb-24 text-center text-xs text-muted/80 md:pb-8">
           Имеются противопоказания. Необходима консультация специалиста.
         </p>
       </footer>
+
+      {/* Плавающая кнопка WhatsApp на телефоне */}
+      <a
+        href={waLink()}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Написать в WhatsApp"
+        className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-accent text-white shadow-xl shadow-accent/30 transition hover:bg-accent-dark md:hidden"
+      >
+        <WhatsAppIcon className="h-7 w-7" />
+      </a>
     </>
   );
 }
