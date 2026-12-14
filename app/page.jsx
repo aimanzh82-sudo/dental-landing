@@ -5,6 +5,42 @@ import {
 import { WhatsAppIcon, WaButton, DemoNote, SectionTitle, DoctorCard, basePath } from "./components";
 import BookingForm from "./BookingForm";
 
+/* Иллюстрация на первом экране */
+function HeroArt() {
+  return (
+    <svg viewBox="0 0 420 420" className="h-auto w-full max-w-[460px]" aria-hidden="true">
+      <defs>
+        <linearGradient id="tooth" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="1" stopColor="#e4f5f6" />
+        </linearGradient>
+      </defs>
+      <circle cx="210" cy="210" r="200" fill="#eef9f9" />
+      <circle cx="210" cy="210" r="150" fill="#dff3f4" />
+      <path
+        d="M210 118c-22-22-68-28-92-4-26 26-18 74-4 112 10 28 12 54 20 82 6 22 30 26 38 2 8-24 12-58 38-58s30 34 38 58c8 24 32 20 38-2 8-28 10-54 20-82 14-38 22-86-4-112-24-24-70-18-92 4z"
+        fill="url(#tooth)"
+        stroke="#0b9fa6"
+        strokeWidth="6"
+        strokeLinejoin="round"
+      />
+      <path d="M150 150c6-14 22-22 38-20" fill="none" stroke="#0b9fa6" strokeWidth="6" strokeLinecap="round" opacity=".35" />
+      <g fill="#0b9fa6">
+        <path d="M318 96l7 18 18 7-18 7-7 18-7-18-18-7 18-7z" />
+        <path d="M96 268l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" opacity=".6" />
+        <path d="M330 268l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" opacity=".45" />
+      </g>
+      <g>
+        <rect x="246" y="300" width="148" height="56" rx="28" fill="#fff" stroke="#dcebec" />
+        <circle cx="274" cy="328" r="14" fill="#0b9fa6" />
+        <path d="M267 328l5 5 9-10" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <text x="298" y="324" fontFamily="Golos Text, sans-serif" fontSize="13" fill="#10303a" fontWeight="600">Без боли</text>
+        <text x="298" y="341" fontFamily="Golos Text, sans-serif" fontSize="11" fill="#557079">и без страха</text>
+      </g>
+    </svg>
+  );
+}
+
 const icons = [
   // Без боли — сердце
   <path key="a" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />,
@@ -43,24 +79,7 @@ export default function Home() {
               </div>
             </div>
             <div className="reveal flex justify-center" style={{ "--d": "150ms" }}>
-              <div className="relative w-full max-w-[520px]">
-                <img
-                  src={`${basePath}/hero.webp`}
-                  alt="Стоматолог с инструментами готовится к осмотру"
-                  width="576"
-                  height="378"
-                  className="aspect-[3/2] w-full rounded-[2rem] object-cover shadow-2xl shadow-accent/15"
-                />
-                <div className="absolute -bottom-5 left-4 flex items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3 shadow-lg sm:left-auto sm:right-6">
-                  <span className="grid h-9 w-9 place-items-center rounded-full bg-accent text-white">
-                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10" /></svg>
-                  </span>
-                  <span>
-                    <span className="block text-sm font-semibold">Без боли</span>
-                    <span className="block text-xs text-muted">и без страха</span>
-                  </span>
-                </div>
-              </div>
+              <HeroArt />
             </div>
           </div>
         </section>
