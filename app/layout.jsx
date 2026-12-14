@@ -1,8 +1,12 @@
 import "./globals.css";
 import { clinic } from "./site.config";
+import { Header, Footer, MobileBar } from "./components";
 
 export const metadata = {
-  title: `${clinic.name} — стоматология в ${clinic.cityIn}`,
+  title: {
+    default: `${clinic.name} — стоматология в ${clinic.cityIn}`,
+    template: `%s — ${clinic.name}, стоматология в ${clinic.cityIn}`,
+  },
   description:
     `Стоматология в ${clinic.cityIn}: лечение, чистка, отбеливание и имплантация зубов без боли. Честные цены, запись через WhatsApp.`,
 };
@@ -38,7 +42,12 @@ export default function RootLayout({ children }) {
         />
         <script dangerouslySetInnerHTML={{ __html: revealScript }} />
       </head>
-      <body className="bg-white font-sans text-ink antialiased">{children}</body>
+      <body className="bg-white font-sans text-ink antialiased">
+        <Header />
+        {children}
+        <Footer />
+        <MobileBar />
+      </body>
     </html>
   );
 }
