@@ -98,7 +98,7 @@ export default function PriceCalculator({ lang = "ru" }) {
       </div>
 
       {/* Итог */}
-      <aside className="h-fit rounded-3xl bg-white p-6 shadow-xl shadow-accent/5 lg:sticky lg:top-24">
+      <aside className="h-fit rounded-3xl bg-white p-6 shadow-xl shadow-accent/5 lg:sticky lg:top-[152px]">
         <p className="text-sm text-muted">{c.total}</p>
         <p className="mt-1 font-display text-4xl font-extrabold text-accent">
           {hasFrom && c.from && <span className="text-2xl">{c.from}</span>}
