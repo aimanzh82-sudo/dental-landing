@@ -1,5 +1,6 @@
 import { priceList, waLink } from "../site.config";
-import { PageHead, BottomCta } from "../components";
+import { Shell, PageHead, BottomCta } from "../components";
+import PriceCalculator from "../PriceCalculator";
 
 export const metadata = {
   title: "Цены на услуги",
@@ -8,6 +9,7 @@ export const metadata = {
 
 export default function PricesPage() {
   return (
+    <Shell lang="ru">
     <main>
       <PageHead
         crumb="Цены"
@@ -18,6 +20,9 @@ export default function PricesPage() {
       {/* Быстрые переходы по разделам */}
       <div className="sticky top-16 z-40 border-b border-line bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-5 py-3 sm:px-8 [scrollbar-width:none]">
+          <a href="#calculator" className="shrink-0 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white transition hover:bg-accent-dark">
+            Калькулятор
+          </a>
           {priceList.map((c, i) => (
             <a key={c.category} href={`#cat-${i}`} className="shrink-0 rounded-full bg-mint px-4 py-2 text-sm font-medium text-accent-dark transition hover:bg-accent hover:text-white">
               {c.category}
@@ -54,7 +59,20 @@ export default function PricesPage() {
         </div>
       </section>
 
+      {/* Калькулятор стоимости */}
+      <section id="calculator" className="bg-mist py-16 md:py-20">
+        <div className="mx-auto max-w-4xl px-5 sm:px-8">
+          <div className="reveal mb-8 text-center">
+            <p className="mb-3 font-medium text-accent">Калькулятор</p>
+            <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">Посчитайте стоимость лечения</h2>
+            <p className="mt-3 text-muted">Отметьте услуги и укажите количество — сумма посчитается сама.</p>
+          </div>
+          <PriceCalculator />
+        </div>
+      </section>
+
       <BottomCta title="Не нашли нужную услугу?" text="Напишите нам — подскажем цену и подберём время приёма." />
     </main>
+    </Shell>
   );
 }

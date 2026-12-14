@@ -1,5 +1,5 @@
 import { doctors, waLink } from "../site.config";
-import { PageHead, BottomCta, DemoNote, basePath } from "../components";
+import { Shell, PageHead, BottomCta, DemoNote, basePath } from "../components";
 
 export const metadata = {
   title: "Наши врачи",
@@ -8,6 +8,7 @@ export const metadata = {
 
 export default function DoctorsPage() {
   return (
+    <Shell lang="ru">
     <main>
       <PageHead
         crumb="Врачи"
@@ -53,5 +54,6 @@ export default function DoctorsPage() {
 
       <BottomCta title="Не знаете, к кому записаться?" text="Опишите, что беспокоит, — администратор подскажет нужного врача." />
     </main>
+    </Shell>
   );
 }

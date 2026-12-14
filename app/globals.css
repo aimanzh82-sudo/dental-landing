@@ -57,3 +57,47 @@ details[open] .faq-icon {
   .js .reveal { opacity: 1; transform: none; transition: none; }
   details::details-content { transition: none; }
 }
+
+/* Тень у шапки, когда страница прокручена */
+#site-header.scrolled {
+  box-shadow: 0 6px 24px -12px rgb(16 48 58 / 0.18);
+}
+
+/* Подчёркивание пунктов меню при наведении */
+.link-underline {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: background-size 0.3s ease, color 0.2s;
+}
+.link-underline:hover {
+  background-size: 100% 1.5px;
+}
+
+/* Блик на главных кнопках при наведении */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+}
+.btn-shine:hover::after {
+  transform: translateX(120%);
+}
+
+/* Лёгкое «парение» иллюстрации на первом экране */
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float { animation: none; }
+  .btn-shine::after { display: none; }
+}
