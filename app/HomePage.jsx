@@ -1,7 +1,6 @@
 import { mapCoords } from "./site.config";
 import { getContent } from "./i18n";
 import { WaButton, DemoNote, SectionTitle, DoctorCard, basePath } from "./components";
-import BookingForm from "./BookingForm";
 import BeforeAfter from "./BeforeAfter";
 
 // Главная страница. Одна и та же для русской ("/") и казахской ("/kz/") версии —
@@ -291,12 +290,23 @@ export default function HomePage({ lang = "ru" }) {
           </div>
         </section>
 
-        {/* Онлайн-запись */}
+        {/* Призыв к онлайн-записи. Сама форма — на отдельной странице /booking/ (BookingPage.jsx) */}
         <section id="booking" className="py-20 md:py-28">
-          <div className="mx-auto max-w-3xl px-5 sm:px-8">
-            <SectionTitle kicker={t.bookingKicker} title={t.bookingTitle} text={t.bookingText} />
-            <div className="reveal rounded-[2rem] border border-line bg-white p-6 shadow-xl shadow-accent/5 sm:p-10">
-              <BookingForm lang={lang} />
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <div className="reveal relative overflow-hidden rounded-[2rem] bg-accent px-6 py-12 text-center text-white sm:px-12 md:flex md:items-center md:justify-between md:text-left">
+              <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/10" />
+              <div className="pointer-events-none absolute -bottom-20 right-40 h-48 w-48 rounded-full bg-white/10" />
+              <div className="relative">
+                <p className="font-medium text-white/80">{t.bookingKicker}</p>
+                <h2 className="mt-2 font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{t.bookingCtaTitle}</h2>
+                <p className="mt-3 max-w-xl text-white/85">{t.bookingCtaText}</p>
+              </div>
+              <a
+                href={`${basePath}${t.bookingPath}`}
+                className="btn-shine relative mt-8 inline-flex min-h-13 w-full shrink-0 items-center justify-center rounded-full bg-white px-8 py-4 font-semibold text-accent-dark shadow-lg transition hover:-translate-y-0.5 sm:w-auto md:mt-0"
+              >
+                {t.bookingCta}
+              </a>
             </div>
           </div>
         </section>

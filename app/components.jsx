@@ -193,12 +193,12 @@ export function DoctorCard({ d, i = 0 }) {
 }
 
 // Заголовок внутренних страниц
-export function PageHead({ title, text, crumb }) {
+export function PageHead({ title, text, crumb, lang = "ru" }) {
   return (
     <section className="bg-gradient-to-b from-mint to-white">
       <div className="mx-auto max-w-6xl px-5 pb-12 pt-10 sm:px-8 md:pb-16 md:pt-16">
         <nav className="text-sm text-muted" aria-label="Навигация">
-          <a href={`${basePath}/`} className="transition hover:text-accent">Главная</a>
+          <a href={`${basePath}${ui[lang].home}`} className="transition hover:text-accent">{ui[lang].homeCrumb}</a>
           <span className="mx-2">/</span>
           <span className="text-ink">{crumb}</span>
         </nav>

@@ -4,6 +4,6 @@ import { siteUrl } from "./site.config";
 export const dynamic = "force-static";
 
 export default function sitemap() {
-  const pages = ["/", "/kz/", "/prices/", "/doctors/"];
+  const pages = ["/", "/kz/", "/prices/", "/doctors/", "/booking/", "/kz/booking/"];
   return pages.map((p) => ({ url: `${siteUrl}${p}`, changeFrequency: "monthly", priority: p === "/" ? 1 : 0.8 }));
 }
