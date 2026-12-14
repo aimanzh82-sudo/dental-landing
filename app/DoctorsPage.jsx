@@ -10,7 +10,7 @@ export default function DoctorsPage({ lang = "ru" }) {
     <main>
       <PageHead lang={lang} crumb={p.crumb} title={p.title} text={p.text} />
 
-      <section className="pb-16 md:pb-20">
+      <section>
         <div className="mx-auto max-w-6xl space-y-6 px-5 sm:px-8">
           {doctors.map((d) => (
             <article key={d.name} className="reveal grid overflow-hidden rounded-3xl border border-line bg-white sm:grid-cols-[240px_1fr] md:grid-cols-[280px_1fr]">
