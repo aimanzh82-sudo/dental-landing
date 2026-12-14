@@ -48,7 +48,7 @@ export default function Home() {
                   src={`${basePath}/hero.webp`}
                   alt="Стоматолог с инструментами готовится к осмотру"
                   width="576"
-                  height="384"
+                  height="378"
                   className="aspect-[3/2] w-full rounded-[2rem] object-cover shadow-2xl shadow-accent/15"
                 />
                 <div className="absolute -bottom-5 left-4 flex items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3 shadow-lg sm:left-auto sm:right-6">
