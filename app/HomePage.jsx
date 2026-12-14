@@ -136,31 +136,25 @@ export default function HomePage({ lang = "ru" }) {
               title={t.servicesTitle}
               text={t.servicesText}
             />
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+            {/* Краткая витрина: основные направления с ценой «от». Полный список — на странице /prices/ */}
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
               {services.map((s, i) => (
-                <article
+                <a
                   key={s.title}
-                  className="reveal flex flex-col rounded-3xl border border-line bg-white p-7 transition hover:-translate-y-1 hover:border-accent/40 hover:shadow-xl hover:shadow-accent/5"
+                  href={`${basePath}/prices/`}
+                  className="reveal group flex flex-col justify-between gap-4 rounded-3xl border border-line bg-white p-4 transition hover:-translate-y-1 hover:border-accent/40 hover:shadow-xl hover:shadow-accent/5 sm:p-7"
                   style={{ "--d": `${(i % 3) * 90}ms` }}
                 >
-                  <h3 className="font-display text-xl font-bold">{s.title}</h3>
-                  <p className="mt-3 flex-1 leading-relaxed text-muted">{s.text}</p>
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
-                    <p className="font-display text-2xl font-extrabold text-accent">{s.price}</p>
-                    <a
-                      href={waLink(t.serviceMsg(s.title))}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center rounded-full bg-mint px-4 text-sm font-semibold text-accent-dark transition hover:bg-accent hover:text-white"
-                    >
-                      {t.book}
-                    </a>
-                  </div>
-                </article>
+                  <h3 className="hyphens-auto font-display text-[15px] font-bold leading-snug [overflow-wrap:anywhere] group-hover:text-accent sm:text-xl">{s.title}</h3>
+                  <p className="font-display text-xl font-extrabold text-accent sm:text-2xl">{s.price}</p>
+                </a>
               ))}
             </div>
             <div className="reveal mt-10 text-center">
-              <a href={`${basePath}/prices/`} className="inline-flex min-h-12 items-center rounded-full border border-line px-6 font-semibold text-accent-dark transition hover:border-accent">
+              <a
+                href={`${basePath}/prices/`}
+                className="btn-shine inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-accent px-8 py-4 font-semibold text-white shadow-lg shadow-accent/25 transition hover:-translate-y-0.5 hover:bg-accent-dark sm:w-auto"
+              >
                 {t.fullPrice}
               </a>
             </div>
