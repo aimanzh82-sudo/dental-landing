@@ -1,17 +1,11 @@
-import { clinic, waLink, showDemoNote } from "./site.config";
+import { showDemoNote } from "./site.config";
+import { getContent, ui } from "./i18n";
 
 // Общие части сайта: шапка, футер, кнопки, карточка врача.
+// lang = "ru" или "kz" — язык, на котором показывать надписи.
 
+// Префикс адресов для GitHub Pages ("/dental-landing"). На Vercel — пусто.
 export const basePath = process.env.BASE_PATH || "";
-
-// Пункты меню. Ссылки на страницы — с "/" в конце.
-export const nav = [
-  ["/prices/", "Цены"],
-  ["/doctors/", "Врачи"],
-  ["/#reviews", "Отзывы"],
-  ["/#faq", "Вопросы"],
-  ["/#contacts", "Контакты"],
-];
 
 export function WhatsAppIcon({ className = "h-5 w-5" }) {
   return (
@@ -21,25 +15,26 @@ export function WhatsAppIcon({ className = "h-5 w-5" }) {
   );
 }
 
-export function WaButton({ children = "Написать в WhatsApp", className = "", text }) {
+export function WaButton({ children, className = "", text, lang = "ru" }) {
+  const { waLink, t } = getContent(lang);
   return (
     <a
       href={waLink(text)}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-accent px-7 py-3.5 font-semibold text-white shadow-lg shadow-accent/25 transition hover:-translate-y-0.5 hover:bg-accent-dark focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-accent ${className}`}
+      className={`btn-shine inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-accent px-7 py-3.5 font-semibold text-white shadow-lg shadow-accent/25 transition hover:-translate-y-0.5 hover:bg-accent-dark focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-accent ${className}`}
     >
       <WhatsAppIcon />
-      {children}
+      {children ?? t.writeWa}
     </a>
   );
 }
 
-export function DemoNote() {
+export function DemoNote({ lang = "ru" }) {
   if (!showDemoNote) return null;
   return (
     <p className="mx-auto mt-6 w-fit rounded-full border border-dashed border-accent/40 px-4 py-1.5 text-center text-xs text-muted">
-      Пример наполнения — замените на реальные данные
+      {ui[lang].demo}
     </p>
   );
 }
@@ -56,11 +51,31 @@ export function SectionTitle({ kicker, title, text }) {
   );
 }
 
-export function Header() {
+// Переключатель языка RU / KZ
+export function LangSwitch({ lang = "ru" }) {
   return (
-    <header className="sticky top-0 z-50 border-b border-line/70 bg-white/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-        <a href={`${basePath}/`} className="flex items-center gap-2 font-display text-lg font-extrabold tracking-tight">
+    <div className="flex rounded-full border border-line p-0.5 text-xs font-semibold">
+      {["ru", "kz"].map((l) => (
+        <a
+          key={l}
+          href={`${basePath}${ui[l].home}`}
+          hrefLang={l === "kz" ? "kk" : "ru"}
+          aria-current={l === lang ? "true" : undefined}
+          className={`grid h-9 min-w-10 place-items-center rounded-full px-2 transition ${l === lang ? "bg-mint text-accent-dark" : "text-muted hover:text-accent"}`}
+        >
+          {l.toUpperCase()}
+        </a>
+      ))}
+    </div>
+  );
+}
+
+export function Header({ lang = "ru" }) {
+  const { clinic, waLink, t } = getContent(lang);
+  return (
+    <header id="site-header" className="sticky top-0 z-50 border-b border-line/70 bg-white/85 backdrop-blur-md transition-shadow">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:px-8">
+        <a href={`${basePath}${t.home}`} className="flex items-center gap-2 font-display text-lg font-extrabold tracking-tight">
           <span className="grid h-8 w-8 place-items-center rounded-full bg-accent text-white">
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
               <path d="M12 5c-1.3-1.3-4-1.6-5.4-.2-1.5 1.5-1 4.3-.2 6.5.6 1.6.7 3.2 1.2 4.8.3 1.3 1.7 1.5 2.2.1.5-1.4.7-3.4 2.2-3.4s1.7 2 2.2 3.4c.5 1.4 1.9 1.2 2.2-.1.5-1.6.6-3.2 1.2-4.8.8-2.2 1.3-5-.2-6.5C16 3.4 13.3 3.7 12 5z" />
@@ -68,38 +83,42 @@ export function Header() {
           </span>
           {clinic.name}
         </a>
-        <nav className="hidden items-center gap-8 text-[15px] text-muted md:flex">
-          {nav.map(([href, label]) => (
-            <a key={href} href={`${basePath}${href}`} className="transition hover:text-accent">
+        <nav className="hidden items-center gap-7 text-[15px] text-muted lg:flex">
+          {t.nav.map(([href, label]) => (
+            <a key={href} href={`${basePath}${href}`} className="link-underline transition hover:text-accent">
               {label}
             </a>
           ))}
         </nav>
-        <a
-          href={waLink()}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Написать в WhatsApp"
-          className="inline-flex h-11 items-center gap-2 rounded-full bg-accent px-4 text-sm font-semibold text-white transition hover:bg-accent-dark"
-        >
-          <WhatsAppIcon className="h-[18px] w-[18px]" />
-          <span className="hidden sm:inline">Записаться</span>
-        </a>
+        <div className="flex items-center gap-2">
+          <LangSwitch lang={lang} />
+          <a
+            href={waLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t.writeWa}
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-accent px-4 text-sm font-semibold text-white transition hover:bg-accent-dark"
+          >
+            <WhatsAppIcon className="h-[18px] w-[18px]" />
+            <span className="hidden sm:inline">{t.book}</span>
+          </a>
+        </div>
       </div>
     </header>
   );
 }
 
-export function Footer() {
+export function Footer({ lang = "ru" }) {
+  const { clinic, t } = getContent(lang);
   return (
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-5 py-10 text-center sm:px-8 md:flex-row md:justify-between md:text-left">
         <div>
           <p className="font-display text-lg font-extrabold">{clinic.name}</p>
-          <p className="mt-1 text-sm text-muted">Стоматологическая клиника · {clinic.address}</p>
+          <p className="mt-1 text-sm text-muted">{t.footerKind} · {clinic.address}</p>
         </div>
         <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted">
-          {nav.map(([href, label]) => (
+          {t.nav.map(([href, label]) => (
             <a key={href} href={`${basePath}${href}`} className="transition hover:text-accent">
               {label}
             </a>
@@ -107,14 +126,14 @@ export function Footer() {
         </nav>
         <p className="text-sm text-muted">© {new Date().getFullYear()} {clinic.name}</p>
       </div>
-      <p className="px-5 pb-24 text-center text-xs text-muted/80 md:pb-8">
-        Имеются противопоказания. Необходима консультация специалиста.
-      </p>
+      <p className="px-5 pb-24 text-center text-xs text-muted/80 md:pb-8">{t.disclaimer}</p>
     </footer>
   );
 }
 
-export function MobileBar() {
+// Нижняя панель на телефоне
+export function MobileBar({ lang = "ru" }) {
+  const { clinic, waLink, t } = getContent(lang);
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 gap-2 border-t border-line bg-white/95 p-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
       <a
@@ -124,7 +143,7 @@ export function MobileBar() {
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" />
         </svg>
-        Позвонить
+        {t.call}
       </a>
       <a
         href={waLink()}
@@ -139,26 +158,37 @@ export function MobileBar() {
   );
 }
 
+// Всё вокруг страницы: шапка, футер и нижняя панель на телефоне
+export function Shell({ lang = "ru", children }) {
+  return (
+    <>
+      <Header lang={lang} />
+      {children}
+      <Footer lang={lang} />
+      <MobileBar lang={lang} />
+    </>
+  );
+}
+
 export function DoctorCard({ d, i = 0 }) {
   return (
-  <article key={d.name} className="reveal overflow-hidden rounded-3xl border border-line bg-white" style={{ "--d": `${i * 90}ms` }}>
-    <div className={`relative aspect-[4/5] bg-gradient-to-br ${d.tone}`}>
-      {d.photo ? (
-        <img src={`${basePath}${d.photo}`} alt={`${d.name}, ${d.role}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />
-      ) : (
-      <svg viewBox="0 0 100 125" className="absolute inset-x-0 bottom-0 h-[88%] w-full text-white/80" aria-hidden="true">
-        <circle cx="50" cy="42" r="20" fill="currentColor" />
-        <path d="M12 125c0-26 17-44 38-44s38 18 38 44z" fill="currentColor" />
-        <path d="M40 84l10 14 10-14" fill="none" stroke="#0b9fa6" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" opacity=".5" />
-      </svg>
-      )}
-    </div>
-    <div className="p-4 sm:p-5">
-      <h3 className="font-display font-bold leading-snug sm:text-lg">{d.name}</h3>
-      <p className="mt-1 text-sm text-muted">{d.role}</p>
-      <p className="mt-3 inline-block rounded-full bg-mint px-3 py-1 text-xs font-semibold text-accent-dark">{d.exp}</p>
-    </div>
-  </article>
+    <article className="reveal group overflow-hidden rounded-3xl border border-line bg-white transition hover:-translate-y-1 hover:shadow-xl hover:shadow-accent/5" style={{ "--d": `${i * 90}ms` }}>
+      <div className={`relative aspect-[4/5] overflow-hidden bg-gradient-to-br ${d.tone}`}>
+        {d.photo ? (
+          <img src={`${basePath}${d.photo}`} alt={`${d.name}, ${d.role}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top transition duration-500 group-hover:scale-105" />
+        ) : (
+          <svg viewBox="0 0 100 125" className="absolute inset-x-0 bottom-0 h-[88%] w-full text-white/80" aria-hidden="true">
+            <circle cx="50" cy="42" r="20" fill="currentColor" />
+            <path d="M12 125c0-26 17-44 38-44s38 18 38 44z" fill="currentColor" />
+          </svg>
+        )}
+      </div>
+      <div className="p-4 sm:p-5">
+        <h3 className="font-display font-bold leading-snug sm:text-lg">{d.name}</h3>
+        <p className="mt-1 text-sm text-muted">{d.role}</p>
+        <p className="mt-3 inline-block rounded-full bg-mint px-3 py-1 text-xs font-semibold text-accent-dark">{d.exp}</p>
+      </div>
+    </article>
   );
 }
 
