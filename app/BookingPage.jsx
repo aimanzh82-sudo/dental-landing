@@ -6,7 +6,7 @@ import BookingForm from "./BookingForm";
 export default function BookingPage({ lang = "ru" }) {
   const { clinic, t } = getContent(lang);
   return (
-    <Shell lang={lang}>
+    <Shell lang={lang} path="booking/">
       <main>
         <PageHead lang={lang} crumb={t.bookingKicker} title={t.bookingTitle} text={t.bookingText} />
         <section className="pb-20 md:pb-28">

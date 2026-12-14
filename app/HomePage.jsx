@@ -140,7 +140,7 @@ export default function HomePage({ lang = "ru" }) {
               {services.map((s, i) => (
                 <a
                   key={s.title}
-                  href={`${basePath}/prices/`}
+                  href={`${basePath}${t.pricesPath}`}
                   className="reveal group flex flex-col justify-between gap-4 rounded-3xl border border-line bg-white p-4 transition hover:-translate-y-1 hover:border-accent/40 hover:shadow-xl hover:shadow-accent/5 sm:p-7"
                   style={{ "--d": `${(i % 3) * 90}ms` }}
                 >
@@ -151,7 +151,7 @@ export default function HomePage({ lang = "ru" }) {
             </div>
             <div className="reveal mt-10 text-center">
               <a
-                href={`${basePath}/prices/`}
+                href={`${basePath}${t.pricesPath}`}
                 className="btn-shine inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-accent px-8 py-4 font-semibold text-white shadow-lg shadow-accent/25 transition hover:-translate-y-0.5 hover:bg-accent-dark sm:w-auto"
               >
                 {t.fullPrice}
@@ -231,7 +231,7 @@ export default function HomePage({ lang = "ru" }) {
               ))}
             </div>
             <div className="reveal mt-10 text-center">
-              <a href={`${basePath}/doctors/`} className="inline-flex min-h-12 items-center rounded-full border border-line px-6 font-semibold text-accent-dark transition hover:border-accent">
+              <a href={`${basePath}${t.doctorsPath}`} className="inline-flex min-h-12 items-center rounded-full border border-line px-6 font-semibold text-accent-dark transition hover:border-accent">
                 {t.doctorsMore}
               </a>
             </div>

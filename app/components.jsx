@@ -52,13 +52,14 @@ export function SectionTitle({ kicker, title, text }) {
 }
 
 // Переключатель языка RU / KZ
-export function LangSwitch({ lang = "ru" }) {
+// path — та же страница на другом языке, например "prices/"
+export function LangSwitch({ lang = "ru", path = "" }) {
   return (
     <div className="flex rounded-full border border-line p-0.5 text-xs font-semibold">
       {["ru", "kz"].map((l) => (
         <a
           key={l}
-          href={`${basePath}${ui[l].home}`}
+          href={`${basePath}${ui[l].home}${path}`}
           hrefLang={l === "kz" ? "kk" : "ru"}
           aria-current={l === lang ? "true" : undefined}
           className={`grid h-9 min-w-10 place-items-center rounded-full px-2 transition ${l === lang ? "bg-mint text-accent-dark" : "text-muted hover:text-accent"}`}
@@ -70,7 +71,7 @@ export function LangSwitch({ lang = "ru" }) {
   );
 }
 
-export function Header({ lang = "ru" }) {
+export function Header({ lang = "ru", path = "" }) {
   const { clinic, waLink, t } = getContent(lang);
   return (
     <header id="site-header" className="sticky top-0 z-50 border-b border-line/70 bg-white/85 backdrop-blur-md transition-shadow">
@@ -91,7 +92,7 @@ export function Header({ lang = "ru" }) {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <LangSwitch lang={lang} />
+          <LangSwitch lang={lang} path={path} />
           <a
             href={waLink()}
             target="_blank"
@@ -159,10 +160,10 @@ export function MobileBar({ lang = "ru" }) {
 }
 
 // Всё вокруг страницы: шапка, футер и нижняя панель на телефоне
-export function Shell({ lang = "ru", children }) {
+export function Shell({ lang = "ru", path = "", children }) {
   return (
     <>
-      <Header lang={lang} />
+      <Header lang={lang} path={path} />
       {children}
       <Footer lang={lang} />
       <MobileBar lang={lang} />
@@ -212,7 +213,7 @@ export function PageHead({ title, text, crumb, lang = "ru" }) {
 }
 
 // Блок-призыв внизу внутренних страниц
-export function BottomCta({ title, text }) {
+export function BottomCta({ title, text, lang = "ru" }) {
   return (
     <section className="pb-20 md:pb-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -221,7 +222,7 @@ export function BottomCta({ title, text }) {
             <h2 className="font-display text-2xl font-bold sm:text-3xl">{title}</h2>
             <p className="mt-2 text-muted">{text}</p>
           </div>
-          <WaButton className="w-full shrink-0 sm:w-auto" />
+          <WaButton lang={lang} className="w-full shrink-0 sm:w-auto" />
         </div>
       </div>
     </section>

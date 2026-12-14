@@ -1,15 +1,18 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { priceList, waLink } from "./site.config";
+import { getContent } from "./i18n";
 
 // Калькулятор: посетитель отмечает услуги и количество, сайт считает сумму.
 // Цены берутся из priceList в site.config.js. «от 18 000 ₸» считается как 18 000.
 
 const toNumber = (price) => Number(price.replace(/[^\d]/g, "")) || 0;
-const fmt = (n) => n.toLocaleString("ru-RU").replace(/,/g, " ") + " ₸";
+const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₸";
 
-export default function PriceCalculator() {
+export default function PriceCalculator({ lang = "ru" }) {
+  const { priceList, waLink, t } = getContent(lang);
+  const c = t.calc;
+  const total$ = (n, from) => (from ? `${c.from}${fmt(n)}${c.fromAfter || ""}` : fmt(n));
   const [qty, setQty] = useState({}); // { "название услуги": количество }
   const [open, setOpen] = useState(0); // раскрытый раздел
 
@@ -18,9 +21,9 @@ export default function PriceCalculator() {
       priceList.flatMap((c) =>
         c.items
           .filter(([name]) => qty[name] > 0)
-          .map(([name, price]) => ({ name, price, n: qty[name], from: price.includes("от"), sum: toNumber(price) * qty[name] }))
+          .map(([name, price]) => ({ name, price, n: qty[name], from: /от|бастап/.test(price), sum: toNumber(price) * qty[name] }))
       ),
-    [qty]
+    [qty, priceList]
   );
   const total = chosen.reduce((a, x) => a + x.sum, 0);
   const hasFrom = chosen.some((x) => x.from);
@@ -29,10 +32,10 @@ export default function PriceCalculator() {
 
   function send() {
     const lines = [
-      "Здравствуйте! Посчитал(а) лечение на сайте:",
+      c.msg[0],
       ...chosen.map((x) => `• ${x.name}${x.n > 1 ? ` × ${x.n}` : ""} — ${fmt(x.sum)}`),
-      `Итого: ${hasFrom ? "от " : ""}${fmt(total)}`,
-      "Хочу записаться на консультацию.",
+      `${c.msg[1]}: ${total$(total, hasFrom)}`,
+      c.msg[2],
     ];
     window.open(waLink(lines.join("\n")), "_blank", "noopener");
   }
@@ -79,9 +82,9 @@ export default function PriceCalculator() {
                         </label>
                         {n > 0 && (
                           <div className="flex items-center gap-2">
-                            <button type="button" className={stepBtn} onClick={() => set(name, n - 1)} aria-label="Меньше">−</button>
+                            <button type="button" className={stepBtn} onClick={() => set(name, n - 1)} aria-label={c.less}>−</button>
                             <span className="w-6 text-center font-semibold">{n}</span>
-                            <button type="button" className={stepBtn} onClick={() => set(name, n + 1)} aria-label="Больше">+</button>
+                            <button type="button" className={stepBtn} onClick={() => set(name, n + 1)} aria-label={c.more}>+</button>
                           </div>
                         )}
                       </li>
@@ -96,13 +99,14 @@ export default function PriceCalculator() {
 
       {/* Итог */}
       <aside className="h-fit rounded-3xl bg-white p-6 shadow-xl shadow-accent/5 lg:sticky lg:top-24">
-        <p className="text-sm text-muted">Итого</p>
+        <p className="text-sm text-muted">{c.total}</p>
         <p className="mt-1 font-display text-4xl font-extrabold text-accent">
-          {hasFrom && <span className="text-2xl">от </span>}
+          {hasFrom && c.from && <span className="text-2xl">{c.from}</span>}
           {fmt(total)}
+          {hasFrom && c.fromAfter && <span className="text-2xl">{c.fromAfter}</span>}
         </p>
         {chosen.length === 0 ? (
-          <p className="mt-4 text-sm text-muted">Пока ничего не выбрано. Отметьте услуги слева.</p>
+          <p className="mt-4 text-sm text-muted">{c.empty}</p>
         ) : (
           <ul className="mt-4 space-y-2 text-sm">
             {chosen.map((x) => (
@@ -119,14 +123,14 @@ export default function PriceCalculator() {
           disabled={!chosen.length}
           className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent px-6 font-semibold text-white transition hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-40"
         >
-          Отправить расчёт в WhatsApp
+          {c.send}
         </button>
         {chosen.length > 0 && (
           <button type="button" onClick={() => setQty({})} className="mt-3 w-full text-sm text-muted underline-offset-4 hover:underline">
-            Сбросить
+            {c.reset}
           </button>
         )}
-        <p className="mt-4 text-xs text-muted">Расчёт примерный. Точную стоимость врач назовёт после осмотра.</p>
+        <p className="mt-4 text-xs text-muted">{c.note}</p>
       </aside>
     </div>
   );
