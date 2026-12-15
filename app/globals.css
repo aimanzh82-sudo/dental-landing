@@ -112,3 +112,14 @@ select {
   background-size: 18px;
   padding-right: 3.25rem !important;
 }
+
+/* Плавная смена вопроса в квизе */
+@keyframes step-in {
+  from { opacity: 0; transform: translateX(16px); }
+}
+.quiz-step {
+  animation: step-in 0.35s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .quiz-step { animation: none; }
+}

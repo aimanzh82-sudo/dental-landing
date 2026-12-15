@@ -159,10 +159,34 @@ export function MobileBar({ lang = "ru" }) {
   );
 }
 
+// Верхняя строка: адрес, часы, телефон (уезжает при прокрутке, шапка остаётся)
+export function TopBar({ lang = "ru" }) {
+  const { clinic, t } = getContent(lang);
+  return (
+    <div className="bg-ink text-[13px] text-white/80">
+      <div className="mx-auto flex h-10 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+        <a href={clinic.mapUrl} target="_blank" rel="noopener noreferrer" className="hidden items-center gap-1.5 truncate hover:text-white md:flex">
+          <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+          {clinic.address}
+        </a>
+        <span className="flex items-center gap-1.5">
+          <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+          {t.topHours}
+        </span>
+        <a href={`tel:${clinic.phoneTel}`} className="flex items-center gap-2 font-semibold text-white">
+          {clinic.phoneDisplay}
+          <span className="hidden font-normal text-white/60 lg:inline">· {t.topCall}</span>
+        </a>
+      </div>
+    </div>
+  );
+}
+
 // Всё вокруг страницы: шапка, футер и нижняя панель на телефоне
 export function Shell({ lang = "ru", path = "", children }) {
   return (
     <>
+      <TopBar lang={lang} />
       <Header lang={lang} path={path} />
       {children}
       <Footer lang={lang} />
