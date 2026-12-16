@@ -123,3 +123,12 @@ select {
 @media (prefers-reduced-motion: reduce) {
   .quiz-step { animation: none; }
 }
+
+/* Защита от вылезания текста на узких экранах:
+   длинные слова переносятся по слогам, а если не получается — разрываются */
+h1, h2, h3, p, li, a, span, label, button, figcaption, blockquote {
+  overflow-wrap: break-word;
+}
+h1, h2, h3 {
+  hyphens: auto;
+}

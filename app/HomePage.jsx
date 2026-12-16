@@ -199,7 +199,7 @@ export default function HomePage({ lang = "ru" }) {
                 <a
                   key={c.title}
                   href={`${basePath}${t.pricesPath}#cat-${c.cat}`}
-                  className="reveal group flex items-center gap-4 rounded-3xl border border-line bg-white p-4 transition hover:-translate-y-1 hover:border-accent/40 hover:shadow-xl hover:shadow-accent/5 sm:p-6"
+                  className="reveal group flex flex-col items-start gap-3 rounded-3xl border border-line bg-white p-4 transition hover:-translate-y-1 hover:border-accent/40 hover:shadow-xl hover:shadow-accent/5 sm:flex-row sm:items-center sm:gap-4 sm:p-6"
                   style={{ "--d": `${(i % 3) * 90}ms` }}
                 >
                   <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-mint text-accent transition group-hover:bg-accent group-hover:text-white sm:h-14 sm:w-14">
